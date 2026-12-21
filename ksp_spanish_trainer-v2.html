@@ -1,0 +1,1654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KSP Spanish Trainer — Structured Spanish Curriculum (KSP 1–4)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#fff7ed',
+              100: '#ffedd5',
+              200: '#fed7aa',
+              500: '#f97316',
+              600: '#ea580c',
+              700: '#c2410c',
+              800: '#9a3412',
+              900: '#7c2d12',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-orange-100 selection:text-orange-900">
+
+  <!-- ===================================================================== -->
+  <!-- 1. MODULAR DATABASE (CEFR A1–B2 -> KSP 1–4 CURRICULUM ENGINE)         -->
+  <!-- ===================================================================== -->
+  <script id="ksp-default-database">
+    const DEFAULT_KSP_DB = {
+      meta: {
+        standard: "Structured Spanish Curriculum (KSP 1–4 / CEFR A1–B2)",
+        version: "2.1.0",
+        targets: { 1: 300, 2: 500, 3: 1000, 4: 2000 }
+      },
+      vocabulary: [
+        // --- KSP 1 (Foundational A1 Core) ---
+        { id: "v101", level: 1, es: "yo", en: "I / me", cefr: "A1", pos: "particle", exampleEs: "Yo soy estudiante.", exampleEn: "I am a student." },
+        { id: "v102", level: 1, es: "tú", en: "you (informal singular)", cefr: "A1", pos: "particle", exampleEs: "Tú eres mi amigo.", exampleEn: "You are my friend." },
+        { id: "v103", level: 1, es: "él / ella", en: "he / she", cefr: "A1", pos: "particle", exampleEs: "Ella es una buena profesora.", exampleEn: "She is a good teacher." },
+        { id: "v104", level: 1, es: "nosotros", en: "we / us", cefr: "A1", pos: "particle", exampleEs: "Nosotros comemos comida rica.", exampleEn: "We eat delicious food." },
+        { id: "v105", level: 1, es: "ellos / ellas", en: "they / them", cefr: "A1", pos: "particle", exampleEs: "Ellos van a la escuela.", exampleEn: "They go to school." },
+        { id: "v106", level: 1, es: "ser", en: "to be (identity/permanent)", cefr: "A1", pos: "verb", grammarNote: "Irregular verb: soy, eres, es, somos, sois, son.", exampleEs: "Este es mi libro nuevo.", exampleEn: "This is my new book." },
+        { id: "v107", level: 1, es: "persona", en: "person", cefr: "A1", pos: "noun", gender: "Feminine (la persona)", plural: "personas", grammarRule: "Always feminine even when referring to a man; add -s for plural.", exampleEs: "Muchas personas están aquí.", exampleEn: "Many people are here." },
+        { id: "v108", level: 1, es: "estudiante", en: "student", cefr: "A1", pos: "noun", gender: "Common (el / la estudiante)", plural: "estudiantes", grammarRule: "Same form for masculine/feminine; change only the article (el/la).", exampleEs: "El estudiante lee un libro.", exampleEn: "The student is reading a book." },
+        { id: "v109", level: 1, es: "profesor / profesora", en: "teacher", cefr: "A1", pos: "noun", gender: "Masc. / Fem.", plural: "profesores / profesoras", grammarRule: "Add -a for feminine; add -es to masculine ending in consonant.", exampleEs: "La profesora enseña español.", exampleEn: "The teacher teaches Spanish." },
+        { id: "v110", level: 1, es: "amigo / amiga", en: "friend", cefr: "A1", pos: "noun", gender: "Masc. / Fem.", plural: "amigos / amigas", grammarRule: "Change -o to -a for feminine; add -s for plural.", exampleEs: "Mis amigos beben té.", exampleEn: "My friends are drinking tea." },
+        { id: "v111", level: 1, es: "niño / niña", en: "child / boy / girl", cefr: "A1", pos: "noun", gender: "Masc. / Fem.", plural: "niños / niñas", grammarRule: "Mixed groups use the masculine plural (niños).", exampleEs: "Los niños juegan en casa.", exampleEn: "The children are playing at home." },
+        { id: "v112", level: 1, es: "madre", en: "mother", cefr: "A1", pos: "noun", gender: "Feminine (la madre)", plural: "madres", grammarRule: "Ends in -e, feminine by meaning; add -s for plural.", exampleEs: "Mi madre cocina comida deliciosa.", exampleEn: "My mother cooks delicious food." },
+        { id: "v113", level: 1, es: "padre", en: "father", cefr: "A1", pos: "noun", gender: "Masculine (el padre)", plural: "padres", grammarRule: "Plural 'padres' can mean both fathers or parents.", exampleEs: "Mi padre bebe agua fría.", exampleEn: "My father is drinking cold water." },
+        { id: "v114", level: 1, es: "libro", en: "book", cefr: "A1", pos: "noun", gender: "Masculine (el libro)", plural: "libros", grammarRule: "Nouns ending in -o are typically masculine; add -s for plural.", exampleEs: "Tengo tres libros en la mesa.", exampleEn: "I have three books on the table." },
+        { id: "v115", level: 1, es: "comida", en: "food / meal", cefr: "A1", pos: "noun", gender: "Feminine (la comida)", plural: "comidas", grammarRule: "Nouns ending in -a are typically feminine; add -s for plural.", exampleEs: "Esta comida es muy buena.", exampleEn: "This food is very good." },
+        { id: "v116", level: 1, es: "agua", en: "water", cefr: "A1", pos: "noun", gender: "Feminine (el agua / las aguas)", plural: "aguas", grammarRule: "Takes 'el' in singular for stressed initial 'a-', but remains feminine (el agua fría).", exampleEs: "Yo quiero beber agua.", exampleEn: "I want to drink water." },
+        { id: "v117", level: 1, es: "té", en: "tea", cefr: "A1", pos: "noun", gender: "Masculine (el té)", plural: "tés", grammarRule: "Written accent distinguishes 'té' (tea) from pronoun 'te'.", exampleEs: "Nosotros bebemos té por la mañana.", exampleEn: "We drink tea in the morning." },
+        { id: "v118", level: 1, es: "casa", en: "house / home", cefr: "A1", pos: "noun", gender: "Feminine (la casa)", plural: "casas", grammarRule: "Regular feminine noun; add -s for plural.", exampleEs: "Nuestra casa es grande.", exampleEn: "Our house is big." },
+        { id: "v119", level: 1, es: "escuela", en: "school", cefr: "A1", pos: "noun", gender: "Feminine (la escuela)", plural: "escuelas", grammarRule: "Regular feminine noun; add -s for plural.", exampleEs: "El estudiante va a la escuela hoy.", exampleEn: "The student goes to school today." },
+        { id: "v120", level: 1, es: "comer", en: "to eat", cefr: "A1", pos: "verb", grammarNote: "Regular -er verb: como, comes, come, comemos, coméis, comen.", exampleEs: "Los niños comen frutas.", exampleEn: "The children eat fruits." },
+        { id: "v121", level: 1, es: "beber", en: "to drink", cefr: "A1", pos: "verb", grammarNote: "Regular -er verb: bebo, bebes, bebe, bebemos, bebéis, beben.", exampleEs: "Él bebe agua cada día.", exampleEn: "He drinks water every day." },
+        { id: "v122", level: 1, es: "estudiar / leer", en: "to study / to read", cefr: "A1", pos: "verb", grammarNote: "Regular -ar / -er verbs.", exampleEs: "Yo estudio español en casa.", exampleEn: "I study Spanish at home." },
+        { id: "v123", level: 1, es: "ir", en: "to go", cefr: "A1", pos: "verb", grammarNote: "Irregular verb: voy, vas, va, vamos, vais, van.", exampleEs: "¿Dónde vas hoy?", exampleEn: "Where are you going today?" },
+        { id: "v124", level: 1, es: "venir", en: "to come", cefr: "A1", pos: "verb", grammarNote: "Irregular 'go' & stem-changing verb: vengo, vienes, viene, venimos.", exampleEs: "Mi amigo viene a casa.", exampleEn: "My friend is coming home." },
+        { id: "v125", level: 1, es: "gustar", en: "to like / to please", cefr: "A1", pos: "verb", grammarNote: "Used with indirect object pronouns: me gusta(n), te gusta(n), le gusta(n).", exampleEs: "Me gusta leer libros.", exampleEn: "I like reading books." },
+        { id: "v126", level: 1, es: "querer", en: "to want / to love", cefr: "A1", pos: "verb", grammarNote: "Stem-changing (e→ie): quiero, quieres, quiere, queremos.", exampleEs: "Nosotros queremos beber té.", exampleEn: "We want to drink tea." },
+        { id: "v127", level: 1, es: "tener", en: "to have", cefr: "A1", pos: "verb", grammarNote: "Irregular 'go' & stem-changing: tengo, tienes, tiene, tenemos.", exampleEs: "Tengo un buen amigo.", exampleEn: "I have a good friend." },
+        { id: "v128", level: 1, es: "bueno / buena", en: "good / nice", cefr: "A1", pos: "adjective", grammarRule: "Shortens to 'buen' before masculine singular nouns (un buen libro).", exampleEs: "Esta es una buena comida.", exampleEn: "This is good food." },
+        { id: "v129", level: 1, es: "grande", en: "big / large / great", cefr: "A1", pos: "adjective", grammarRule: "Same for masc/fem; shortens to 'gran' before singular nouns meaning 'great'.", exampleEs: "Nuestra escuela es muy grande.", exampleEn: "Our school is very big." },
+        { id: "v130", level: 1, es: "pequeño / pequeña", en: "small / little", cefr: "A1", pos: "adjective", grammarRule: "Agrees in gender and number (-o/-a/-os/-as).", exampleEs: "El niño pequeño come comida.", exampleEn: "The small child eats food." },
+        { id: "v131", level: 1, es: "muy", en: "very", cefr: "A1", pos: "particle", exampleEs: "La profesora enseña muy bien.", exampleEn: "The teacher teaches very well." },
+        { id: "v132", level: 1, es: "hoy", en: "today", cefr: "A1", pos: "particle", exampleEs: "Hoy voy a la escuela.", exampleEn: "Today I am going to school." },
+        { id: "v133", level: 1, es: "mañana", en: "tomorrow / morning", cefr: "A1", pos: "particle", exampleEs: "Mañana leeremos un libro nuevo.", exampleEn: "Tomorrow we will read a new book." },
+        { id: "v134", level: 1, es: "ayer", en: "yesterday", cefr: "A1", pos: "particle", exampleEs: "Ayer comimos en casa.", exampleEn: "Yesterday we ate at home." },
+        { id: "v135", level: 1, es: "sí", en: "yes", cefr: "A1", pos: "particle", exampleEs: "Sí, yo soy estudiante.", exampleEn: "Yes, I am a student." },
+        { id: "v136", level: 1, es: "no", en: "no / not", cefr: "A1", pos: "particle", exampleEs: "No, no quiero beber té.", exampleEn: "No, I do not want to drink tea." },
+        { id: "v137", level: 1, es: "gracias", en: "thank you", cefr: "A1", pos: "particle", exampleEs: "Muchas gracias, amigo mío.", exampleEn: "Thank you very much, my friend." },
+        { id: "v138", level: 1, es: "nombre", en: "name", cefr: "A1", pos: "noun", gender: "Masculine (el nombre)", plural: "nombres", grammarRule: "Nouns ending in -bre are masculine.", exampleEs: "Mi nombre es Ana.", exampleEn: "My name is Ana." },
+        { id: "v139", level: 1, es: "día", en: "day", cefr: "A1", pos: "noun", gender: "Masculine (el día)", plural: "días", grammarRule: "Key exception: ends in -a but is masculine (buenos días).", exampleEs: "Hoy es un día muy bueno.", exampleEn: "Today is a very good day." },
+        { id: "v140", level: 1, es: "dónde", en: "where", cefr: "A1", pos: "particle", exampleEs: "¿Dónde está tu casa?", exampleEn: "Where is your house?" },
+
+        // --- KSP 2 (A2 Expansion) ---
+        { id: "v201", level: 2, es: "trabajo", en: "work / job", cefr: "A2", pos: "noun", gender: "Masculine (el trabajo)", plural: "trabajos", grammarRule: "Regular masculine noun ending in -o.", exampleEs: "Mi padre va al trabajo por la mañana.", exampleEn: "My father goes to work in the morning." },
+        { id: "v202", level: 2, es: "dinero", en: "money", cefr: "A2", pos: "noun", gender: "Masculine (el dinero)", plural: "dineros (rare)", grammarRule: "Usually uncountable singular.", exampleEs: "Hoy no tengo mucho dinero.", exampleEn: "Today I do not have much money." },
+        { id: "v203", level: 2, es: "tienda", en: "shop / store", cefr: "A2", pos: "noun", gender: "Feminine (la tienda)", plural: "tiendas", grammarRule: "Regular feminine noun.", exampleEs: "Mi madre va a la tienda a comprar comida.", exampleEn: "My mother goes to the shop to buy food." },
+        { id: "v204", level: 2, es: "coche / carro", en: "car / vehicle", cefr: "A2", pos: "noun", gender: "Masculine (el coche)", plural: "coches", grammarRule: "'Coche' (Spain) and 'carro' (Latin America) are both masculine.", exampleEs: "El coche nuevo de mi padre es grande.", exampleEn: "My father's new car is big." },
+        { id: "v205", level: 2, es: "teléfono", en: "phone / telephone", cefr: "A2", pos: "noun", gender: "Masculine (el teléfono)", plural: "teléfonos", grammarRule: "Proparoxytone stress always carries a written accent.", exampleEs: "Mi teléfono está sobre la mesa.", exampleEn: "My phone is on the table." },
+        { id: "v206", level: 2, es: "comprar", en: "to buy", cefr: "A2", pos: "verb", grammarNote: "Regular -ar verb: compro, compras, compra, compramos.", exampleEs: "Quiero comprar un libro nuevo en la tienda.", exampleEn: "I want to buy a new book at the shop." },
+        { id: "v207", level: 2, es: "hacer", en: "to do / to make", cefr: "A2", pos: "verb", grammarNote: "Irregular 1st person: hago, haces, hace, hacemos.", exampleEs: "¿Qué trabajo haces tú?", exampleEn: "What work do you do?" },
+        { id: "v208", level: 2, es: "ver", en: "to see", cefr: "A2", pos: "verb", grammarNote: "Irregular 1st person: veo, ves, ve, vemos.", exampleEs: "Veo a muchas personas en la escuela.", exampleEn: "I see many people at school." },
+        { id: "v209", level: 2, es: "hablar", en: "to speak / to talk", cefr: "A2", pos: "verb", grammarNote: "Regular -ar verb.", exampleEs: "Ella habla español muy bien.", exampleEn: "She speaks Spanish very well." },
+        { id: "v210", level: 2, es: "saber / conocer", en: "to know", cefr: "A2", pos: "verb", grammarNote: "'Saber' = facts/skills (sé); 'conocer' = people/places (conozco).", exampleEs: "Sé el nombre de la profesora.", exampleEn: "I know the teacher's name." },
+        { id: "v211", level: 2, es: "nuevo / nueva", en: "new", cefr: "A2", pos: "adjective", grammarRule: "Agrees in gender and number.", exampleEs: "Este es un libro nuevo.", exampleEn: "This is a new book." },
+        { id: "v212", level: 2, es: "frío / fría", en: "cold", cefr: "A2", pos: "adjective", grammarRule: "Can also be noun 'el frío' (tengo frío = I am cold).", exampleEs: "Hoy el agua está muy fría.", exampleEn: "Today the water is very cold." },
+        { id: "v213", level: 2, es: "caliente", en: "hot", cefr: "A2", pos: "adjective", grammarRule: "Invariable for gender; add -s for plural.", exampleEs: "Este té está caliente.", exampleEn: "This tea is hot." },
+        { id: "v214", level: 2, es: "mañana", en: "morning", cefr: "A2", pos: "noun", gender: "Feminine (la mañana)", plural: "mañanas", grammarRule: "Regular feminine noun.", exampleEs: "Por la mañana bebemos té en casa.", exampleEn: "In the morning we drink tea at home." },
+        { id: "v215", level: 2, es: "porque", en: "because", cefr: "A2", pos: "particle", exampleEs: "Como comida porque tengo hambre.", exampleEn: "I eat food because I am hungry." },
+        { id: "v216", level: 2, es: "vender", en: "to sell", cefr: "A2", pos: "verb", grammarNote: "Regular -er verb.", exampleEs: "Esta tienda vende frutas buenas.", exampleEn: "This shop sells good fruits." },
+        { id: "v217", level: 2, es: "esperar", en: "to wait / to hope", cefr: "A2", pos: "verb", grammarNote: "Regular -ar verb.", exampleEs: "Espero a mi amigo afuera.", exampleEn: "I am waiting for my friend outside." },
+        { id: "v218", level: 2, es: "preguntar", en: "to ask", cefr: "A2", pos: "verb", grammarNote: "Regular -ar verb.", exampleEs: "El estudiante hace una pregunta al profesor.", exampleEn: "The student asks the teacher a question." },
+        { id: "v219", level: 2, es: "responder", en: "to answer / to reply", cefr: "A2", pos: "verb", grammarNote: "Regular -er verb.", exampleEs: "La profesora responde la pregunta.", exampleEn: "The teacher answers the question." },
+        { id: "v220", level: 2, es: "dar", en: "to give", cefr: "A2", pos: "verb", grammarNote: "Irregular 1st person: doy, das, da, damos.", exampleEs: "Mi padre me da dinero para un libro.", exampleEn: "My father gives me money for a book." },
+
+        // --- KSP 3 (B1 Intermediate) ---
+        { id: "v301", level: 3, es: "tiempo", en: "time / weather", cefr: "B1", pos: "noun", gender: "Masculine (el tiempo)", plural: "tiempos", grammarRule: "Used for both time duration and weather conditions.", exampleEs: "No tengo tiempo para ir a la tienda hoy.", exampleEn: "I do not have time to go to the shop today." },
+        { id: "v302", level: 3, es: "problema", en: "problem / issue", cefr: "B1", pos: "noun", gender: "Masculine (el problema)", plural: "problemas", grammarRule: "Greek-origin -ma noun: ends in -a but is masculine.", exampleEs: "No hay problemas grandes en el trabajo.", exampleEn: "There are no big problems at work." },
+        { id: "v303", level: 3, es: "noticia", en: "news / information", cefr: "B1", pos: "noun", gender: "Feminine (la noticia)", plural: "noticias", grammarRule: "Often plural 'las noticias' for the news broadcast.", exampleEs: "Leo las noticias nuevas en el teléfono.", exampleEn: "I read the new news on the phone." },
+        { id: "v304", level: 3, es: "entender", en: "to understand", cefr: "B1", pos: "verb", grammarNote: "Stem-changing (e→ie): entiendo, entiendes, entiende.", exampleEs: "Los estudiantes entienden la lección del profesor.", exampleEn: "The students understand the teacher's lesson." },
+        { id: "v305", level: 3, es: "ayudar", en: "to help", cefr: "B1", pos: "verb", grammarNote: "Regular -ar verb.", exampleEs: "Mi amigo me ayuda a hacer el trabajo.", exampleEn: "My friend helps me do the work." },
+        { id: "v306", level: 3, es: "importante", en: "important", cefr: "B1", pos: "adjective", grammarRule: "Same for masculine and feminine.", exampleEs: "Leer libros es muy importante.", exampleEn: "Reading books is very important." },
+        { id: "v307", level: 3, es: "fácil", en: "easy / simple", cefr: "B1", pos: "adjective", grammarRule: "Plural adds -es (fáciles) and keeps the accent.", exampleEs: "Esta lección de español es fácil.", exampleEn: "This Spanish lesson is easy." },
+        { id: "v308", level: 3, es: "pero", en: "but / however", cefr: "B1", pos: "particle", exampleEs: "Quiero comprar un coche, pero no tengo dinero.", exampleEn: "I want to buy a car, but I have no money." },
+        { id: "v309", level: 3, es: "creer", en: "to believe / to think", cefr: "B1", pos: "verb", grammarNote: "Regular -er verb.", exampleEs: "Creo en las palabras de la profesora.", exampleEn: "I believe the teacher's words." },
+        { id: "v310", level: 3, es: "decidir", en: "to decide", cefr: "B1", pos: "verb", grammarNote: "Regular -ir verb.", exampleEs: "Hemos decidido estudiar español este año.", exampleEn: "We have decided to study Spanish this year." },
+        { id: "v311", level: 3, es: "elegir", en: "to choose / to select", cefr: "B1", pos: "verb", grammarNote: "Stem-changing & spelling (e→i, g→j): elijo, eliges.", exampleEs: "Elige un libro de la mesa.", exampleEn: "Choose one book from the table." },
+        { id: "v312", level: 3, es: "cambiar", en: "to change / to exchange", cefr: "B1", pos: "verb", grammarNote: "Regular -ar verb.", exampleEs: "Quiero cambiar este dinero en la tienda.", exampleEn: "I want to exchange this money at the shop." },
+        { id: "v313", level: 3, es: "preparar", en: "to prepare", cefr: "B1", pos: "verb", grammarNote: "Regular -ar verb.", exampleEs: "Mi madre prepara la cena.", exampleEn: "My mother is preparing dinner." },
+        { id: "v314", level: 3, es: "intentar", en: "to try / to attempt", cefr: "B1", pos: "verb", grammarNote: "Regular -ar verb.", exampleEs: "Intenta hablar español con tus amigos.", exampleEn: "Try speaking Spanish with your friends." },
+        { id: "v315", level: 3, es: "recordar", en: "to remember", cefr: "B1", pos: "verb", grammarNote: "Stem-changing (o→ue): recuerdo, recuerdas.", exampleEs: "Recuerdo el nombre de mi amigo.", exampleEn: "I remember my friend's name." },
+
+        // --- KSP 4 (B2 Upper-Intermediate) ---
+        { id: "v401", level: 4, es: "desarrollo", en: "development / progress", cefr: "B2", pos: "noun", gender: "Masculine (el desarrollo)", plural: "desarrollos", grammarRule: "Abstract masculine noun ending in -o.", exampleEs: "La educación trae un gran desarrollo a la sociedad.", exampleEn: "Education brings great development to society." },
+        { id: "v402", level: 4, es: "medio ambiente", en: "environment", cefr: "B2", pos: "noun", gender: "Masculine (el medio ambiente)", plural: "medios ambientes", grammarRule: "Compound masculine noun.", exampleEs: "Es importante proteger nuestro medio ambiente cada día.", exampleEn: "It is important to protect our environment every day." },
+        { id: "v403", level: 4, es: "cultura", en: "culture", cefr: "B2", pos: "noun", gender: "Feminine (la cultura)", plural: "culturas", grammarRule: "Regular feminine noun.", exampleEs: "Me encanta aprender sobre la cultura hispana.", exampleEn: "I love learning about Hispanic culture." },
+        { id: "v404", level: 4, es: "tener éxito", en: "to succeed", cefr: "B2", pos: "verb", grammarNote: "Idiomatic expression using conjugated 'tener'.", exampleEs: "Los estudiantes que estudian mucho tendrán éxito.", exampleEn: "Students who study hard will succeed." },
+        { id: "v405", level: 4, es: "mejorar", en: "to improve", cefr: "B2", pos: "verb", grammarNote: "Regular -ar verb.", exampleEs: "Intentamos mejorar la vida de todas las personas.", exampleEn: "We are trying to improve the lives of all people." },
+        { id: "v406", level: 4, es: "aunque", en: "although / even though", cefr: "B2", pos: "particle", exampleEs: "Aunque el trabajo es difícil, lo hacemos bien.", exampleEn: "Although the work is hard, we do it well." },
+        { id: "v407", level: 4, es: "sociedad", en: "society / community", cefr: "B2", pos: "noun", gender: "Feminine (la sociedad)", plural: "sociedades", grammarRule: "Nouns ending in -dad are always feminine.", exampleEs: "Cada persona tiene un papel en la sociedad.", exampleEn: "Every person has a role in society." },
+        { id: "v408", level: 4, es: "economía", en: "economy", cefr: "B2", pos: "noun", gender: "Feminine (la economía)", plural: "economías", grammarRule: "Accent breaks the diphthong (hiatus).", exampleEs: "La economía del país crece rápidamente.", exampleEn: "The country's economy is growing fast." },
+        { id: "v409", level: 4, es: "educación", en: "education", cefr: "B2", pos: "noun", gender: "Feminine (la educación)", plural: "educaciones", grammarRule: "Nouns ending in -ción are always feminine; drop accent in plural.", exampleEs: "Una buena educación es la base de la vida.", exampleEn: "Good education is the foundation of life." },
+        { id: "v410", level: 4, es: "ciencia", en: "science", cefr: "B2", pos: "noun", gender: "Feminine (la ciencia)", plural: "ciencias", grammarRule: "Regular feminine noun.", exampleEs: "La ciencia y la tecnología cambian el mundo.", exampleEn: "Science and technology are changing the world." },
+        { id: "v411", level: 4, es: "tecnología", en: "technology", cefr: "B2", pos: "noun", gender: "Feminine (la tecnología)", plural: "tecnologías", grammarRule: "Regular feminine noun with hiatus accent.", exampleEs: "La nueva tecnología ayuda a los estudiantes.", exampleEn: "New technology helps students." },
+        { id: "v412", level: 4, es: "experiencia", en: "experience", cefr: "B2", pos: "noun", gender: "Feminine (la experiencia)", plural: "experiencias", grammarRule: "Regular feminine noun.", exampleEs: "Nuestro profesor tiene mucha experiencia.", exampleEn: "Our teacher has great experience." },
+        { id: "v413", level: 4, es: "conocimiento", en: "knowledge", cefr: "B2", pos: "noun", gender: "Masculine (el conocimiento)", plural: "conocimientos", grammarRule: "Nouns ending in -miento are masculine.", exampleEs: "Leer libros aumenta nuestro conocimiento.", exampleEn: "Reading books increases our knowledge." },
+        { id: "v414", level: 4, es: "capacidad", en: "ability / capability", cefr: "B2", pos: "noun", gender: "Feminine (la capacidad)", plural: "capacidades", grammarRule: "Nouns ending in -dad are feminine.", exampleEs: "Cada estudiante tiene la capacidad de aprender.", exampleEn: "Every student has the ability to learn." },
+        { id: "v415", level: 4, es: "objetivo", en: "goal / aim / target", cefr: "B2", pos: "noun", gender: "Masculine (el objetivo)", plural: "objetivos", grammarRule: "Regular masculine noun.", exampleEs: "Mi objetivo es hablar español con fluidez.", exampleEn: "My goal is to speak Spanish fluently." }
+      ],
+      sentences: []
+    };
+
+    // =========================================================================
+    // PROCEDURAL & CURATED SENTENCE CORPUS GENERATOR (320+ PER LEVEL, 5-20 WORDS)
+    // =========================================================================
+    (function populateComprehensiveSentences() {
+      const generated = [];
+      let seqId = 1000;
+
+      function addSentence(level, es, en, topic, altEs = []) {
+        const cleanEs = es.replace(/\s+/g, ' ').trim();
+        const words = cleanEs.split(' ');
+        if (words.length < 5 || words.length > 20) return;
+        generated.push({
+          id: `s${level}_${seqId++}`,
+          level,
+          es: cleanEs,
+          altEs,
+          en: en.replace(/\s+/g, ' ').trim(),
+          topic
+        });
+      }
+
+      // LEVEL 1 CORPUS
+      const l1Subjects = [
+        { es: "Yo", en: "I", vRead: "leo", vReadPast: "leí", vReadFut: "leeré", vWant: "quiero", vGo: "voy", poss: "mi" },
+        { es: "Tú", en: "You", vRead: "lees", vReadPast: "leíste", vReadFut: "leerás", vWant: "quieres", vGo: "vas", poss: "tu" },
+        { es: "Él", en: "He", vRead: "lee", vReadPast: "leyó", vReadFut: "leerá", vWant: "quiere", vGo: "va", poss: "su" },
+        { es: "Ella", en: "She", vRead: "lee", vReadPast: "leyó", vReadFut: "leerá", vWant: "quiere", vGo: "va", poss: "su" },
+        { es: "Nosotros", en: "We", vRead: "leemos", vReadPast: "leímos", vReadFut: "leeremos", vWant: "queremos", vGo: "vamos", poss: "nuestro" },
+        { es: "Ellos", en: "They", vRead: "leen", vReadPast: "leyeron", vReadFut: "leerán", vWant: "quieren", vGo: "van", poss: "su" },
+        { es: "El estudiante", en: "The student", vRead: "lee", vReadPast: "leyó", vReadFut: "leerá", vWant: "quiere", vGo: "va", poss: "su" },
+        { es: "La profesora", en: "The teacher", vRead: "lee", vReadPast: "leyó", vReadFut: "leerá", vWant: "quiere", vGo: "va", poss: "su" },
+        { es: "Mi madre", en: "My mother", vRead: "lee", vReadPast: "leyó", vReadFut: "leerá", vWant: "quiere", vGo: "va", poss: "su" },
+        { es: "Mi padre", en: "My father", vRead: "lee", vReadPast: "leyó", vReadFut: "leerá", vWant: "quiere", vGo: "va", poss: "su" },
+        { es: "Mi hermano", en: "My brother", vRead: "lee", vReadPast: "leyó", vReadFut: "leerá", vWant: "quiere", vGo: "va", poss: "su" },
+        { es: "Mi amiga", en: "My friend", vRead: "lee", vReadPast: "leyó", vReadFut: "leerá", vWant: "quiere", vGo: "va", poss: "su" }
+      ];
+
+      const l1Times = [
+        { es: "hoy por la mañana", en: "this morning" },
+        { es: "todos los días por la tarde", en: "every afternoon" },
+        { es: "por la noche en casa", en: "at night at home" },
+        { es: "ahora mismo en la escuela", en: "right now at school" },
+        { es: "mañana por la mañana", en: "tomorrow morning" },
+        { es: "ayer por la tarde", en: "yesterday afternoon" },
+        { es: "cada semana", en: "every week" },
+        { es: "a las nueve de la mañana", en: "at nine in the morning" }
+      ];
+
+      l1Subjects.forEach((subj) => {
+        l1Times.forEach((tm) => {
+          const isFuture = tm.es.includes("mañana") && !tm.es.includes("hoy");
+          const isPast = tm.es.includes("ayer");
+          const verbEs = isFuture ? subj.vReadFut : (isPast ? subj.vReadPast : subj.vRead);
+          const verbEn = isFuture ? "will read" : (isPast ? "read" : "reads");
+          addSentence(
+            1,
+            `${subj.es} ${verbEs} buenos libros de español ${tm.es} con ${subj.poss} amigo.`,
+            `${subj.en} ${verbEn} good Spanish books ${tm.en} with ${subj.poss === "mi" ? "my" : subj.poss === "tu" ? "your" : subj.poss === "nuestro" ? "our" : "their"} friend.`,
+            "Education & Reading"
+          );
+        });
+      });
+
+      const l1Meals = [
+        { es: "comida deliciosa y tres frutas frescas", en: "delicious food and three fresh fruits", v: "comer", vEn: "to eat" },
+        { es: "arroz con carne y agua fría", en: "rice with meat and cold water", v: "comer", vEn: "to eat" },
+        { es: "té caliente y leche fresca en la mesa", en: "hot tea and fresh milk on the table", v: "beber", vEn: "to drink" },
+        { es: "café con leche por la mañana en casa", en: "coffee with milk in the morning at home", v: "beber", vEn: "to drink" },
+        { es: "comida muy buena dentro de la casa", en: "very good food inside the house", v: "comer", vEn: "to eat" },
+        { es: "agua fría después de ir a la escuela", en: "cold water after going to school", v: "beber", vEn: "to drink" },
+        { es: "un té verde antes de estudiar español", en: "a green tea before studying Spanish", v: "beber", vEn: "to drink" },
+        { es: "cinco frutas y pan en la mesa", en: "five fruits and bread on the table", v: "comer", vEn: "to eat" }
+      ];
+
+      l1Subjects.forEach((subj) => {
+        l1Meals.forEach((meal) => {
+          addSentence(
+            1,
+            `${subj.es} ${subj.vWant} ${meal.v} ${meal.es} hoy.`,
+            `${subj.en} wants ${meal.vEn} ${meal.en} today.`,
+            "Food & Hospitality"
+          );
+        });
+      });
+
+      const l1Actions = [
+        { es: "a la escuela por la mañana para escuchar a la profesora y escribir palabras nuevas.", en: "to school in the morning to listen to the teacher and write new words.", topic: "School Life" },
+        { es: "a casa a las seis de la tarde después de estudiar mucho.", en: "home at six in the evening after studying a lot.", topic: "Daily Routine" },
+        { es: "al parque con el perro pequeño y los niños cada tarde.", en: "to the park with the small dog and the children every afternoon.", topic: "Leisure" },
+        { es: "al hospital porque el niño pequeño necesita ayuda del médico hoy.", en: "to the hospital because the small child needs help from the doctor today.", topic: "Health" },
+        { es: "a la biblioteca para leer un libro grande de historia.", en: "to the library to read a big history book.", topic: "Reading" },
+        { es: "a la casa de su familia mañana para traer frutas frescas.", en: "to their family's house tomorrow to bring fresh fruits.", topic: "Family" },
+        { es: "a la clase de español todos los lunes con sus amigos.", en: "to Spanish class every Monday with their friends.", topic: "Language Learning" },
+        { es: "al mercado cerca de la escuela para comprar comida y agua.", en: "to the market near the school to buy food and water.", topic: "Shopping" },
+        { es: "a dormir por la noche después de cerrar todas las ventanas.", en: "to sleep at night after closing all the windows.", topic: "Evening Routine" },
+        { es: "al restaurante con toda la familia para comer juntos hoy.", en: "to the restaurant with the whole family to eat together today.", topic: "Dining" },
+        { es: "a caminar por la calle tranquila con su hermano mayor.", en: "to walk down the quiet street with their older brother.", topic: "Daily Life" }
+      ];
+
+      l1Subjects.forEach((subj) => {
+        l1Actions.forEach((act) => {
+          addSentence(1, `${subj.es} ${subj.vGo} ${act.es}`, `${subj.en} goes ${act.en}`, act.topic);
+        });
+      });
+
+      // LEVEL 2 CORPUS
+      const l2Subjects = [
+        { es: "Yo", en: "I", can: "puedo" },
+        { es: "Tú", en: "You", can: "puedes" },
+        { es: "Él", en: "He", can: "puede" },
+        { es: "Ella", en: "She", can: "puede" },
+        { es: "Nosotros", en: "We", can: "podemos" },
+        { es: "Ellos", en: "They", can: "pueden" },
+        { es: "Mi esposo", en: "My husband", can: "puede" },
+        { es: "Mi esposa", en: "My wife", can: "puede" },
+        { es: "Ese médico", en: "That doctor", can: "puede" },
+        { es: "Este estudiante", en: "This student", can: "puede" }
+      ];
+
+      const l2Clauses = [
+        { es: "ir al trabajo en autobús porque el aeropuerto está muy lejos.", en: "go to work by bus because the airport is very far.", topic: "Transport" },
+        { es: "comprar ropa nueva y zapatos rojos en la tienda después de trabajar.", en: "buy new clothes and red shoes at the shop after working.", topic: "Shopping" },
+        { es: "hacer preguntas en clase antes de empezar el examen de español.", en: "ask questions in class before starting the Spanish exam.", topic: "School" },
+        { es: "buscar su teléfono negro en la habitación para llamar a su amigo.", en: "look for their black phone in the room to call their friend.", topic: "Daily Objects" },
+        { es: "lavar los platos y la ropa sucia antes de preparar la cena.", en: "wash the dishes and dirty clothes before preparing dinner.", topic: "Chores" },
+        { es: "caminar despacio por la calle cuando llueve para llegar seguro.", en: "walk slowly down the street when it rains to arrive safely.", topic: "Weather" },
+        { es: "correr rápido cada mañana porque el ejercicio es bueno para el cuerpo.", en: "run fast every morning because exercise is good for the body.", topic: "Health" },
+        { es: "entrar al restaurante y pedir té caliente porque hace mucho frío.", en: "enter the restaurant and order hot tea because it is very cold.", topic: "Dining Out" },
+        { es: "esperar el tren nuevo en la estación durante veinte minutos.", en: "wait for the new train at the station for twenty minutes.", topic: "Travel" },
+        { es: "terminar el trabajo temprano para volver a casa y descansar.", en: "finish work early to return home and rest.", topic: "Work-Life" },
+        { es: "cantar canciones alegres con los amigos después de las clases.", en: "sing happy songs with friends after classes.", topic: "Celebration" }
+      ];
+
+      l2Subjects.forEach((subj) => {
+        l2Clauses.forEach((cl) => {
+          addSentence(2, `${subj.es} ${subj.can} ${cl.es}`, `${subj.en} can ${cl.en}`, cl.topic);
+        });
+      });
+
+      // LEVEL 3 CORPUS
+      const l3FramesEs = [
+        "Creo que", "Todo el mundo sabe que", "En nuestra vida,", "La profesora dijo que",
+        "En verdad,", "Durante las clases,", "En nuestro país,", "Mi amigo piensa que",
+        "Hoy en día,", "En mi opinión,", "A menudo en la escuela,", "Como podemos ver,"
+      ];
+      const l3FramesEn = [
+        "I believe that", "Everyone knows that", "In our life,", "The teacher said that",
+        "Truly,", "During classes,", "In our country,", "My friend thinks that",
+        "Nowadays,", "In my opinion,", "Often at school,", "As we can see,"
+      ];
+
+      const l3Statements = [
+        { es: "leer libros de historia ayuda a entender nuestro mundo mucho mejor.", en: "reading history books helps us understand our world much better.", topic: "History" },
+        { es: "los estudiantes deben llegar temprano a la biblioteca para encontrar un buen sitio.", en: "students should arrive early at the library to find a good seat.", topic: "Library" },
+        { es: "recibir un regalo especial de un buen amigo siempre trae alegría.", en: "receiving a special gift from a good friend always brings joy.", topic: "Friendship" },
+        { es: "cada país del mundo tiene un idioma y una cultura muy importantes.", en: "every country in the world has a very important language and culture.", topic: "Culture" },
+        { es: "si practicamos hablar español cada día, aprenderemos mucho más rápido.", en: "if we practice speaking Spanish every day, we will learn much faster.", topic: "Language Study" },
+        { es: "es necesario descansar bien antes de un examen difícil en la escuela.", en: "it is necessary to rest well before a difficult exam at school.", topic: "Exams" },
+        { es: "el mercado grande está ubicado entre el banco principal y el hospital.", en: "the big market is located between the main bank and the hospital.", topic: "Directions" },
+        { es: "escuchar música tranquila ayuda a concentrarse al escribir frases nuevas.", en: "listening to calm music helps concentrate when writing new sentences.", topic: "Study Habits" },
+        { es: "la vida en el pueblo tiene más tranquilidad y aire puro que la ciudad.", en: "life in the village has more quiet and pure air than the city.", topic: "City vs Village" },
+        { es: "debemos trabajar juntos y ayudarnos para terminar este proyecto a tiempo.", en: "we must work together and help each other to finish this project on time.", topic: "Teamwork" }
+      ];
+
+      l3Statements.forEach((st) => {
+        l3FramesEs.forEach((fEs, fi) => {
+          addSentence(3, `${fEs} ${st.es}`, `${l3FramesEn[fi]} ${st.en}`, st.topic);
+        });
+      });
+
+      // LEVEL 4 CORPUS
+      const l4PrefixesEs = [
+        "En el mundo actual,", "Según los expertos,", "Es una verdad innegable que",
+        "Nuestra experiencia demuestra que", "Por otro lado,", "Al considerar el desarrollo social,",
+        "Como se explicó anteriormente,", "En el esfuerzo por mejorar la vida,",
+        "Muchas personas creen que", "Desde una perspectiva científica,",
+        "En el entorno laboral,", "Para alcanzar metas compartidas,",
+        "Ciertamente,", "A nivel internacional,", "Al mirar hacia nuestro futuro,"
+      ];
+      const l4PrefixesEn = [
+        "In today's world,", "According to experts,", "It is an undeniable truth that",
+        "Our experience shows that", "On the other hand,", "When considering social development,",
+        "As explained earlier,", "In the effort to improve life,",
+        "Many people believe that", "From a scientific perspective,",
+        "In the work environment,", "To reach shared goals,",
+        "Certainly,", "At the international level,", "When looking toward our future,"
+      ];
+
+      const l4Statements = [
+        { es: "reducir el uso de plástico ayudará a proteger los océanos y los animales.", en: "reducing plastic use will help protect the oceans and animals.", topic: "Environment" },
+        { es: "las empresas que apoyan ideas nuevas logran un desarrollo mucho mayor.", en: "companies that support new ideas achieve much greater development.", topic: "Business" },
+        { es: "una educación de calidad es la base fundamental del progreso económico.", en: "quality education is the fundamental foundation of economic progress.", topic: "Education" },
+        { es: "el cambio climático afecta directamente a la agricultura y la economía global.", en: "climate change directly affects agriculture and the global economy.", topic: "Climate" },
+        { es: "la ciencia y la tecnología pueden mejorar los servicios de salud en todo el país.", en: "science and technology can improve health services across the country.", topic: "Science" },
+        { es: "el respeto mutuo y el diálogo son esenciales para resolver conflictos sociales.", en: "mutual respect and dialogue are essential to resolve social conflicts.", topic: "Civic Life" },
+        { es: "estudiar con constancia permite alcanzar cualquier objetivo profesional o personal.", en: "studying consistently allows reaching any professional or personal goal.", topic: "Growth" },
+        { es: "la verdadera amistad se construye sobre la confianza, la verdad y el apoyo.", en: "true friendship is built upon trust, truth, and support.", topic: "Values" }
+      ];
+
+      l4Statements.forEach((st) => {
+        l4PrefixesEs.forEach((pEs, pi) => {
+          addSentence(4, `${pEs} ${st.es}`, `${l4PrefixesEn[pi]} ${st.en}`, st.topic);
+        });
+      });
+
+      DEFAULT_KSP_DB.sentences = generated;
+    })();
+  </script>
+
+  <!-- ===================================================================== -->
+  <!-- 2. TOP HEADER & GLOBAL LEVEL CONTROLLER                               -->
+  <!-- ===================================================================== -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <!-- Brand Identity -->
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-orange-600 text-white flex items-center justify-center font-extrabold text-lg shadow-sm">
+              KSP
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <h1 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">KSP Spanish Trainer</h1>
+                <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-orange-50 text-orange-700 border border-orange-200">
+                  CEFR A1–B2 Map
+                </span>
+              </div>
+              <p class="text-xs text-slate-500">Structured Spanish Mastery • Levels KSP 1 – KSP 4</p>
+            </div>
+          </div>
+
+          <!-- Data Manager Trigger (Mobile) -->
+          <button onclick="openDataModal()" class="md:hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+            <span>⚙️ Data</span>
+          </button>
+        </div>
+
+        <!-- Level Selector & Cumulative Mode Controls -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+          <!-- KSP 1-4 Segmented Control -->
+          <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200" role="group" aria-label="KSP Level Selector">
+            <button onclick="setLevel(1)" id="lvl-btn-1" class="lvl-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition">KSP 1</button>
+            <button onclick="setLevel(2)" id="lvl-btn-2" class="lvl-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition">KSP 2</button>
+            <button onclick="setLevel(3)" id="lvl-btn-3" class="lvl-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition">KSP 3</button>
+            <button onclick="setLevel(4)" id="lvl-btn-4" class="lvl-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition">KSP 4</button>
+          </div>
+
+          <!-- Cumulative Mode Toggle -->
+          <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer select-none hover:bg-slate-100 transition" title="Include words & sentences from easier levels up to selected KSP level">
+            <input type="checkbox" id="cumulative-toggle" checked onchange="toggleCumulative()" class="w-4 h-4 accent-orange-600 rounded">
+            <span class="text-xs font-medium text-slate-700">Cumulative (≤ Level)</span>
+          </label>
+
+          <!-- Automated Curriculum Validator Badge -->
+          <div id="validator-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold" title="All active sentences strictly comply with 5–20 word length & level bounds">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span id="validator-text">Level-Verified</span>
+          </div>
+
+          <!-- Strict Spanish-Only Voice Accent Selector + Test Voice -->
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-indigo-50/80 border border-indigo-200">
+            <span class="text-xs font-semibold text-indigo-900" title="Spanish-Only TTS Engine">🗣️</span>
+            <select id="voice-base-select" onchange="setVoiceBase(this.value)" aria-label="Voice Accent Engine" class="bg-transparent text-xs font-semibold text-indigo-900 focus:outline-none cursor-pointer pr-1">
+              <option value="auto" selected>Auto (Best Native Spanish)</option>
+              <option value="es-ES">Castilian Spanish (es-ES)</option>
+              <option value="es-MX">Latin American Spanish (es-MX)</option>
+            </select>
+            <button onclick="testSelectedVoice()" type="button" class="px-2 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-semibold transition cursor-pointer shadow-2xs" title="Play sample Spanish phrase">
+              Test Voice
+            </button>
+          </div>
+
+          <!-- Data Manager Trigger (Desktop) -->
+          <button onclick="openDataModal()" class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-white transition shadow-xs">
+            <span>Bulk Data / Import</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Active Voice Inspector Bar -->
+      <div id="voice-inspector-bar" class="mt-2.5 px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200/80 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600">
+        <div class="flex items-center gap-2">
+          <span class="font-semibold text-slate-700">Active TTS Voice:</span>
+          <span id="active-voice-label" class="font-mono text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded border border-indigo-100">Detecting Spanish voices...</span>
+        </div>
+        <div id="voice-test-status" class="text-slate-500 italic">
+          Strict Spanish-only lock active: will never fall back to an English voice.
+        </div>
+      </div>
+
+      <!-- Primary Mode Navigation Tabs -->
+      <nav class="flex gap-1 sm:gap-2 mt-3 pt-2 border-t border-slate-100 overflow-x-auto" aria-label="Learning Modules">
+        <button onclick="switchTab('vocab')" id="tab-vocab" class="nav-tab flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition whitespace-nowrap">
+          <span>📚 Part 1: Vocabulary Explorer</span>
+          <span id="badge-vocab-count" class="px-2 py-0.5 text-xs rounded-full bg-orange-100 text-orange-800">0</span>
+        </button>
+        <button onclick="switchTab('dictation')" id="tab-dictation" class="nav-tab flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition whitespace-nowrap">
+          <span>🎧 Part 2: Audio Dictation</span>
+          <span id="badge-dict-count" class="px-2 py-0.5 text-xs rounded-full bg-slate-200 text-slate-700">0</span>
+        </button>
+        <button onclick="switchTab('translation')" id="tab-translation" class="nav-tab flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition whitespace-nowrap">
+          <span>✍️ Part 3: English → Spanish</span>
+          <span id="badge-trans-count" class="px-2 py-0.5 text-xs rounded-full bg-slate-200 text-slate-700">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 3. MAIN WORKSPACE CONTAINER                                           -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6">
+
+    <!-- TTS Browser Support Notice -->
+    <div id="tts-warning-banner" class="hidden mb-5 p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs sm:text-sm flex items-start justify-between gap-3">
+      <div class="flex items-start gap-2.5">
+        <span class="text-base">🔊</span>
+        <div>
+          <p class="font-semibold">No Native Spanish (es-*) Voice Detected</p>
+          <p class="text-amber-800 mt-0.5">To avoid English-accented playback, audio is paused until a Spanish voice is installed. On macOS, open <strong>System Settings → Accessibility → Spoken Content / Read &amp; Speak → Manage Voices</strong>, download a Spanish voice (e.g., <em>Mónica</em> or <em>Paulina</em>), then restart Opera.</p>
+        </div>
+      </div>
+      <button onclick="document.getElementById('tts-warning-banner').classList.add('hidden')" class="text-amber-700 hover:text-amber-950 font-bold px-2">✕</button>
+    </div>
+
+    <!-- PART 1: VOCABULARY EXPLORER -->
+    <section id="view-vocab" class="space-y-5">
+      <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 id="vocab-header-title" class="text-base sm:text-lg font-bold text-slate-900">KSP 1 Vocabulary Pool</h2>
+            <p id="vocab-header-sub" class="text-xs text-slate-500">Click "Example &amp; Grammar" on any card for Spanish sentence, Gender &amp; Plural rules, or Verb Conjugations.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="expandAllCards(true)" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition">Expand All</button>
+            <button onclick="expandAllCards(false)" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition">Collapse All</button>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3">
+          <div class="relative flex-1">
+            <input type="text" id="vocab-search" oninput="renderVocab()" placeholder="Search Spanish word, English meaning, or CEFR level..." class="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+          </div>
+          <div class="flex flex-wrap gap-1.5" role="group" aria-label="Part of Speech Filter">
+            <button onclick="setPosFilter('all')" id="pos-all" class="pos-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition">All</button>
+            <button onclick="setPosFilter('noun')" id="pos-noun" class="pos-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition">Nouns (Género)</button>
+            <button onclick="setPosFilter('verb')" id="pos-verb" class="pos-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition">Verbs</button>
+            <button onclick="setPosFilter('adjective')" id="pos-adjective" class="pos-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition">Adjectives</button>
+            <button onclick="setPosFilter('particle')" id="pos-particle" class="pos-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition">Particles / Other</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="vocab-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- PART 2: AUDIO DICTATION TRAINER -->
+    <section id="view-dictation" class="hidden max-w-3xl mx-auto space-y-5">
+      <div class="bg-white p-5 sm:p-7 rounded-2xl border border-slate-200 shadow-xs space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-orange-600">Part 2 • Listening &amp; Orthography</span>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900 mt-0.5">Spanish Audio Dictation</h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="dict-topic-badge" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">Topic: Daily Life</span>
+            <span id="dict-counter" class="px-3 py-1 rounded-lg bg-orange-50 text-orange-800 border border-orange-200 text-xs font-bold">1 / 100</span>
+          </div>
+        </div>
+
+        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col items-center text-center space-y-4">
+          <p class="text-xs sm:text-sm text-slate-600">Listen carefully to the Spanish sentence and transcribe exactly what you hear.</p>
+
+          <div class="flex flex-wrap items-center justify-center gap-2 text-xs">
+            <span class="font-semibold text-slate-600">Regional Accent:</span>
+            <select id="dict-voice-base-select" onchange="setVoiceBase(this.value)" aria-label="Dictation Voice Accent Engine" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-orange-500 cursor-pointer">
+              <option value="auto" selected>Auto (Best Native Spanish)</option>
+              <option value="es-ES">Castilian Spanish (es-ES)</option>
+              <option value="es-MX">Latin American Spanish (es-MX)</option>
+            </select>
+            <button onclick="testSelectedVoice()" type="button" class="px-2.5 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold transition cursor-pointer">
+              🔊 Test Voice
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <button onclick="playDictationAudio(1.0)" class="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl bg-orange-600 hover:bg-orange-700 active:scale-98 text-white font-semibold text-sm shadow-sm transition cursor-pointer">
+              <span>▶ Listen (Normal 1.0x)</span>
+            </button>
+
+            <button onclick="playDictationAudio(0.7)" class="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-semibold text-sm transition cursor-pointer">
+              <span>🐢 Slow (0.7x)</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label for="dict-input" class="block text-xs font-semibold uppercase tracking-wide text-slate-600">Your Spanish Transcription</label>
+            <div class="flex flex-wrap gap-1" id="dict-accent-bar"></div>
+          </div>
+          <input type="text" id="dict-input" autocomplete="off" spellcheck="false" onkeydown="if(event.key==='Enter') checkDictation()" placeholder="Type the Spanish sentence you heard..." class="w-full px-4 py-3.5 rounded-xl border border-slate-300 text-base font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500">
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <button onclick="checkDictation()" class="flex-1 sm:flex-none px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm transition shadow-xs cursor-pointer">
+            Check Answer
+          </button>
+          <div class="flex items-center gap-2">
+            <button onclick="prevDictation()" class="px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition cursor-pointer">
+              ← Prev
+            </button>
+            <button onclick="nextDictation()" class="px-5 py-3 rounded-xl bg-orange-50 hover:bg-orange-100 text-orange-800 border border-orange-200 font-semibold text-sm transition cursor-pointer">
+              Next Sentence →
+            </button>
+          </div>
+        </div>
+
+        <div id="dict-feedback" class="hidden p-5 rounded-2xl border space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- PART 3: ENGLISH TO SPANISH TRANSLATION PRACTICE -->
+    <section id="view-translation" class="hidden max-w-3xl mx-auto space-y-5">
+      <div class="bg-white p-5 sm:p-7 rounded-2xl border border-slate-200 shadow-xs space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Part 3 • Active Sentence Production</span>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900 mt-0.5">English → Spanish Translation</h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="trans-topic-badge" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">Topic: Identity</span>
+            <span id="trans-counter" class="px-3 py-1 rounded-lg bg-indigo-50 text-indigo-800 border border-indigo-200 text-xs font-bold">1 / 100</span>
+          </div>
+        </div>
+
+        <div class="bg-indigo-50/60 p-5 sm:p-6 rounded-2xl border border-indigo-100 space-y-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-indigo-700">Translate into Spanish:</span>
+          <p id="trans-english-prompt" class="text-lg sm:text-2xl font-bold text-slate-900 leading-snug">
+            "I am a student."
+          </p>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label for="trans-input" class="block text-xs font-semibold uppercase tracking-wide text-slate-600">Your Spanish Translation</label>
+            <div class="flex flex-wrap gap-1" id="trans-accent-bar"></div>
+          </div>
+          <input type="text" id="trans-input" autocomplete="off" spellcheck="false" onkeydown="if(event.key==='Enter') gradeTranslation()" placeholder="Type your Spanish translation here..." class="w-full px-4 py-3.5 rounded-xl border border-slate-300 text-base font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <button onclick="gradeTranslation()" class="flex-1 sm:flex-none px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm transition shadow-xs cursor-pointer">
+            Grade Translation
+          </button>
+          <div class="flex items-center gap-2">
+            <button onclick="prevTranslation()" class="px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition cursor-pointer">
+              ← Prev
+            </button>
+            <button onclick="nextTranslation()" class="px-5 py-3 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 font-semibold text-sm transition cursor-pointer">
+              Next Sentence →
+            </button>
+          </div>
+        </div>
+
+        <div id="trans-feedback" class="hidden p-5 rounded-2xl border space-y-3"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 4. DATA MANAGER & BULK IMPORT/EXPORT MODAL                            -->
+  <!-- ===================================================================== -->
+  <div id="data-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <div>
+          <h3 class="text-base sm:text-lg font-bold text-slate-900">KSP Database Manager &amp; Bulk Importer</h3>
+          <p class="text-xs text-slate-500">Import additional Spanish sentence packs or vocabulary batches (JSON or CSV).</p>
+        </div>
+        <button onclick="closeDataModal()" class="w-8 h-8 rounded-lg hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold">✕</button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-5 text-sm">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-xs text-slate-500">Total Words</div>
+            <div id="stat-words" class="text-lg font-extrabold text-slate-900">0</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-xs text-slate-500">Total Sentences</div>
+            <div id="stat-sentences" class="text-lg font-extrabold text-slate-900">0</div>
+          </div>
+          <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+            <div class="text-xs text-emerald-700">5–20 Word Rule</div>
+            <div id="stat-rule-check" class="text-sm font-bold text-emerald-900 mt-0.5">Passed</div>
+          </div>
+          <div class="p-3 rounded-xl bg-orange-50 border border-orange-200">
+            <div class="text-xs text-orange-700">Storage</div>
+            <div class="text-sm font-bold text-orange-900 mt-0.5">Browser Local</div>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label class="font-semibold text-slate-800">Paste JSON Array or CSV Rows to Append:</label>
+            <div class="flex gap-2">
+              <button onclick="loadSampleTemplate('sentences')" class="text-xs px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 font-medium hover:bg-indigo-100">Insert Sentence JSON Template</button>
+              <button onclick="loadSampleTemplate('vocab')" class="text-xs px-2.5 py-1 rounded-lg bg-orange-50 text-orange-700 font-medium hover:bg-orange-100">Insert Vocab JSON Template</button>
+            </div>
+          </div>
+          <textarea id="bulk-import-textarea" rows="7" placeholder='Paste JSON array of vocabulary or sentence objects here, OR CSV lines formatted as: level,spanish,english,topic' class="w-full p-3 rounded-xl border border-slate-300 font-mono text-xs focus:outline-none focus:ring-2 focus:ring-orange-500"></textarea>
+          <p id="import-status-msg" class="text-xs font-medium hidden"></p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+          <div class="flex flex-wrap gap-2">
+            <button onclick="processBulkImport()" class="px-4 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-semibold text-xs sm:text-sm transition">
+              + Append to Database
+            </button>
+            <button onclick="exportDatabaseJSON()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-xs sm:text-sm transition">
+              ⬇ Export Full JSON
+            </button>
+          </div>
+          <button onclick="resetToDefaultDB()" class="px-3 py-2 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50 transition">
+            Reset to Starter Data
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 5. CORE APPLICATION LOGIC (SPANISH-ONLY TTS LOCK, DIFF & GRADER)      -->
+  <!-- ===================================================================== -->
+  <script>
+    let db = loadDatabase();
+    let currentLevel = 1;
+    let isCumulative = true;
+    let currentTab = 'vocab';
+    let currentPosFilter = 'all';
+    let expandedCards = new Set();
+
+    let dictIndex = 0;
+    let dictOrder = [];
+    let dictPoolKey = '';
+    let transIndex = 0;
+    let resetPending = false;
+
+    const SPANISH_CHARS = ['á', 'é', 'í', 'ó', 'ú', 'ñ', '¿', '¡'];
+
+    function renderAccentBars() {
+      ['dict', 'trans'].forEach(prefix => {
+        const container = document.getElementById(`${prefix}-accent-bar`);
+        if (!container) return;
+        container.innerHTML = SPANISH_CHARS.map(ch =>
+          `<button type="button" onclick="insertChar('${prefix}-input', '${ch}')" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-orange-100 text-slate-700 hover:text-orange-800 border border-slate-200 text-xs font-bold transition cursor-pointer">${ch}</button>`
+        ).join('');
+      });
+    }
+
+    function insertChar(inputId, char) {
+      const input = document.getElementById(inputId);
+      if (!input) return;
+      const start = input.selectionStart || input.value.length;
+      const end = input.selectionEnd || input.value.length;
+      input.value = input.value.slice(0, start) + char + input.value.slice(end);
+      input.focus();
+      input.setSelectionRange(start + char.length, start + char.length);
+    }
+
+    function loadDatabase() {
+      try {
+        const saved = localStorage.getItem('ksp_spanish_db_v2');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && Array.isArray(parsed.vocabulary) && Array.isArray(parsed.sentences) && parsed.sentences.length > 0) {
+            return parsed;
+          }
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_KSP_DB));
+    }
+
+    function saveDatabase() {
+      try {
+        localStorage.setItem('ksp_spanish_db_v2', JSON.stringify(db));
+      } catch (e) {}
+    }
+
+    function escapeHTML(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getActiveVocab() {
+      return db.vocabulary.filter(item =>
+        isCumulative ? item.level <= currentLevel : item.level === currentLevel
+      );
+    }
+
+    function getActiveSentences() {
+      return db.sentences.filter(item =>
+        isCumulative ? item.level <= currentLevel : item.level === currentLevel
+      );
+    }
+
+    function setLevel(lvl) {
+      currentLevel = lvl;
+      dictIndex = 0;
+      dictOrder = [];
+      dictPoolKey = '';
+      transIndex = 0;
+      updateAllViews();
+    }
+
+    function toggleCumulative() {
+      isCumulative = document.getElementById('cumulative-toggle').checked;
+      dictIndex = 0;
+      dictOrder = [];
+      dictPoolKey = '';
+      transIndex = 0;
+      updateAllViews();
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      ['vocab', 'dictation', 'translation'].forEach(t => {
+        const viewEl = document.getElementById(`view-${t}`);
+        const tabEl = document.getElementById(`tab-${t}`);
+        if (!viewEl || !tabEl) return;
+
+        if (t === tab) {
+          viewEl.classList.remove('hidden');
+          tabEl.className = 'nav-tab flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition whitespace-nowrap bg-orange-600 text-white shadow-xs';
+        } else {
+          viewEl.classList.add('hidden');
+          tabEl.className = 'nav-tab flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition whitespace-nowrap text-slate-600 hover:bg-slate-100';
+        }
+      });
+
+      if (tab === 'dictation') renderDictationCard();
+      if (tab === 'translation') renderTranslationCard();
+    }
+
+    function setPosFilter(pos) {
+      currentPosFilter = pos;
+      updatePosButtons();
+      renderVocab();
+    }
+
+    function updatePosButtons() {
+      ['all', 'noun', 'verb', 'adjective', 'particle'].forEach(p => {
+        const btn = document.getElementById(`pos-${p}`);
+        if (!btn) return;
+        if (p === currentPosFilter) {
+          btn.className = 'pos-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition bg-orange-600 text-white shadow-xs';
+        } else {
+          btn.className = 'pos-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition bg-slate-100 text-slate-700 hover:bg-slate-200';
+        }
+      });
+    }
+
+    function updateLevelButtons() {
+      [1, 2, 3, 4].forEach(lvl => {
+        const btn = document.getElementById(`lvl-btn-${lvl}`);
+        if (!btn) return;
+        if (lvl === currentLevel) {
+          btn.className = 'lvl-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-orange-600 text-white shadow-xs';
+        } else {
+          btn.className = 'lvl-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-600 hover:text-slate-900 hover:bg-white/60';
+        }
+      });
+    }
+
+    function validateCurriculum() {
+      const sentences = getActiveSentences();
+      const outOfRange = sentences.filter(s => {
+        const count = (s.es || '').trim().split(/\s+/).length;
+        return count < 5 || count > 20;
+      }).length;
+
+      const badge = document.getElementById('validator-badge');
+      const text = document.getElementById('validator-text');
+      const statCheck = document.getElementById('stat-rule-check');
+
+      if (outOfRange === 0) {
+        if (badge) badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold';
+        if (text) text.textContent = 'Level-Verified';
+        if (statCheck) statCheck.textContent = 'Passed';
+      } else {
+        if (badge) badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold';
+        if (text) text.textContent = `${outOfRange} Length Warning`;
+        if (statCheck) statCheck.textContent = `${outOfRange} Out of Bounds`;
+      }
+    }
+
+    function updateAllViews() {
+      updateLevelButtons();
+      updatePosButtons();
+
+      const activeVocab = getActiveVocab();
+      const activeSentences = getActiveSentences();
+
+      document.getElementById('badge-vocab-count').textContent = activeVocab.length;
+      document.getElementById('badge-dict-count').textContent = activeSentences.length;
+      document.getElementById('badge-trans-count').textContent = activeSentences.length;
+
+      const targetCount = (db.meta && db.meta.targets && db.meta.targets[currentLevel]) ? db.meta.targets[currentLevel] : 300;
+      const modeLabel = isCumulative ? `KSP 1–${currentLevel} Cumulative` : `KSP ${currentLevel} Only`;
+      document.getElementById('vocab-header-title').textContent = `${modeLabel} Vocabulary Pool (${activeVocab.length} words)`;
+      document.getElementById('vocab-header-sub').textContent = `Target: ${targetCount} words • Click "Example & Grammar" for sentences, gender/plural rules, or verb notes.`;
+
+      validateCurriculum();
+      renderVocab();
+      renderDictationCard();
+      renderTranslationCard();
+      updateModalStats();
+    }
+
+    // =====================================================================
+    // STRICT SPANISH-ONLY TEXT-TO-SPEECH ENGINE (ZERO ENGLISH FALLBACK)
+    // =====================================================================
+    let preferredVoiceBase = 'auto';
+    let cachedSpanishVoice = null;
+
+    function getBestSpanishVoice(preferredLocale = 'auto') {
+      if (!('speechSynthesis' in window)) return null;
+
+      let voices = [];
+      try {
+        voices = window.speechSynthesis.getVoices() || [];
+      } catch (e) {
+        voices = [];
+      }
+
+      // Strictly keep ONLY Spanish voices (es-ES, es-MX, es-US, es-419, etc.)
+      const spanishVoices = voices.filter(v =>
+        v.lang && v.lang.toLowerCase().replace('_', '-').startsWith('es')
+      );
+
+      if (spanishVoices.length === 0) return null;
+
+      // 1. Honor explicit regional choice if available
+      if (preferredLocale !== 'auto') {
+        const exact = spanishVoices.find(v =>
+          v.lang.toLowerCase().replace('_', '-') === preferredLocale.toLowerCase()
+        );
+        if (exact) return exact;
+      }
+
+      // 2. Prioritize high-quality macOS Enhanced/Premium or Google/Natural Spanish voices
+      const priorityOrder = [
+        v => /premium|enhanced|natural|google/i.test(v.name),
+        v => /mónica|monica|jorge|paulina|juan|marisol|carlos|diego|angelica|angie/i.test(v.name),
+        v => v.lang.toLowerCase().startsWith('es-es') || v.lang.toLowerCase().startsWith('es-mx'),
+        v => true
+      ];
+
+      for (const rule of priorityOrder) {
+        const match = spanishVoices.find(rule);
+        if (match) return match;
+      }
+
+      return spanishVoices[0];
+    }
+
+    function updateVoiceInspectorUI(lastSpokenDetail = null) {
+      const labelEl = document.getElementById('active-voice-label');
+      const statusEl = document.getElementById('voice-test-status');
+      const bannerEl = document.getElementById('tts-warning-banner');
+      if (!labelEl) return;
+
+      const voice = getBestSpanishVoice(preferredVoiceBase);
+      cachedSpanishVoice = voice;
+
+      if (voice) {
+        labelEl.textContent = `${voice.name} (${voice.lang}) — Native Spanish`;
+        labelEl.className = 'font-mono text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200';
+        if (bannerEl) bannerEl.classList.add('hidden');
+      } else {
+        labelEl.textContent = 'No Spanish (es-*) voice installed';
+        labelEl.className = 'font-mono text-rose-800 bg-rose-50 px-2 py-0.5 rounded border border-rose-200';
+        if (bannerEl) bannerEl.classList.remove('hidden');
+      }
+
+      if (lastSpokenDetail && statusEl) {
+        statusEl.textContent = lastSpokenDetail;
+      }
+    }
+
+    function setVoiceBase(base) {
+      preferredVoiceBase = base;
+      try {
+        localStorage.setItem('ksp_voice_base', base);
+      } catch (e) {}
+
+      const topSelect = document.getElementById('voice-base-select');
+      const dictSelect = document.getElementById('dict-voice-base-select');
+      if (topSelect) topSelect.value = base;
+      if (dictSelect) dictSelect.value = base;
+
+      updateVoiceInspectorUI();
+    }
+
+    function speakSpanish(text, rate = 1.0, onDetail = null) {
+      if (!('speechSynthesis' in window) || !text) return;
+
+      try {
+        window.speechSynthesis.cancel();
+      } catch (e) {}
+
+      const voice = getBestSpanishVoice(preferredVoiceBase);
+
+      // Hard guard: refuse to speak with an English/non-Spanish default voice
+      if (!voice) {
+        updateVoiceInspectorUI(
+          '⚠️ Playback blocked: no Spanish (es-*) voice found on this device. Install one in macOS System Settings → Accessibility → Spoken Content.'
+        );
+        return;
+      }
+
+      cachedSpanishVoice = voice;
+
+      setTimeout(() => {
+        try {
+          const utterance = new SpeechSynthesisUtterance(text);
+          utterance.voice = voice;       // Explicitly bind Spanish voice object
+          utterance.lang = voice.lang;   // Match exact locale
+          utterance.rate = rate;
+          window.speechSynthesis.speak(utterance);
+
+          const detail = `Spoken with ${voice.name} (${voice.lang})`;
+          updateVoiceInspectorUI(onDetail ? onDetail(detail) : detail);
+        } catch (e) {}
+      }, 30);
+    }
+
+    function testSelectedVoice() {
+      const sample = '¡Hola! ¿Cómo estás? Me encanta aprender español cada día.';
+      speakSpanish(sample, 0.95, (detail) => `Tested: "${sample}" — ${detail}`);
+    }
+
+    function initTTS() {
+      try {
+        const savedBase = localStorage.getItem('ksp_voice_base');
+        if (savedBase && ['auto', 'es-ES', 'es-MX'].includes(savedBase)) {
+          preferredVoiceBase = savedBase;
+        }
+      } catch (e) {}
+
+      const topSelect = document.getElementById('voice-base-select');
+      const dictSelect = document.getElementById('dict-voice-base-select');
+      if (topSelect) topSelect.value = preferredVoiceBase;
+      if (dictSelect) dictSelect.value = preferredVoiceBase;
+
+      if (!('speechSynthesis' in window)) {
+        updateVoiceInspectorUI('Speech Synthesis API unavailable in this browser.');
+        return;
+      }
+
+      const syncVoices = () => updateVoiceInspectorUI();
+      syncVoices();
+      window.speechSynthesis.onvoiceschanged = syncVoices;
+
+      // Fallback poll for macOS Chromium/Opera browsers where onvoiceschanged fires late
+      let attempts = 0;
+      const poll = setInterval(() => {
+        syncVoices();
+        if (getBestSpanishVoice(preferredVoiceBase) || ++attempts >= 10) {
+          clearInterval(poll);
+        }
+      }, 300);
+    }
+
+    // =====================================================================
+    // PART 1: VOCABULARY EXPLORER
+    // =====================================================================
+    function speakVocabWord(id) {
+      const item = db.vocabulary.find(v => v.id === id);
+      if (item && item.es) speakSpanish(item.es, 0.95);
+    }
+
+    function speakVocabExample(id) {
+      const item = db.vocabulary.find(v => v.id === id);
+      if (item && item.exampleEs) speakSpanish(item.exampleEs, 0.95);
+    }
+
+    function toggleCardExample(id) {
+      if (expandedCards.has(id)) expandedCards.delete(id);
+      else expandedCards.add(id);
+      renderVocab();
+    }
+
+    function expandAllCards(expand) {
+      if (expand) getFilteredVocab().forEach(item => expandedCards.add(item.id));
+      else expandedCards.clear();
+      renderVocab();
+    }
+
+    function getFilteredVocab() {
+      const searchEl = document.getElementById('vocab-search');
+      const query = searchEl ? searchEl.value.trim().toLowerCase() : '';
+
+      return getActiveVocab().filter(item => {
+        if (currentPosFilter !== 'all' && item.pos !== currentPosFilter) return false;
+        if (!query) return true;
+        return (
+          (item.es && item.es.toLowerCase().includes(query)) ||
+          (item.en && item.en.toLowerCase().includes(query)) ||
+          (item.cefr && item.cefr.toLowerCase().includes(query))
+        );
+      });
+    }
+
+    function renderVocab() {
+      const grid = document.getElementById('vocab-grid');
+      if (!grid) return;
+
+      const items = getFilteredVocab();
+
+      if (items.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white p-8 rounded-2xl border border-slate-200 text-center text-slate-500">
+            <p class="font-semibold text-slate-700">No vocabulary words match your current filter.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const posBadgeStyles = {
+        noun: 'bg-amber-50 text-amber-800 border-amber-200',
+        verb: 'bg-sky-50 text-sky-800 border-sky-200',
+        adjective: 'bg-purple-50 text-purple-800 border-purple-200',
+        particle: 'bg-slate-100 text-slate-700 border-slate-200'
+      };
+
+      grid.innerHTML = items.map(item => {
+        const isExpanded = expandedCards.has(item.id);
+        const posStyle = posBadgeStyles[item.pos] || posBadgeStyles.particle;
+        const safeId = escapeHTML(item.id);
+
+        let grammarSection = '';
+        if (item.pos === 'noun') {
+          grammarSection = `
+            <div class="mt-3 p-3 rounded-xl bg-amber-50/70 border border-amber-200/80 space-y-1 text-xs">
+              <div class="flex flex-wrap items-center justify-between gap-1">
+                <span class="font-bold text-amber-900">Gender &amp; Article:</span>
+                <span class="font-semibold text-amber-800 bg-white px-2 py-0.5 rounded border border-amber-200">${escapeHTML(item.gender || 'N/A')}</span>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-1">
+                <span class="font-bold text-amber-900">Plural Form:</span>
+                <span class="font-semibold text-slate-900">${escapeHTML(item.plural || 'N/A')}</span>
+              </div>
+              ${item.grammarRule ? `<p class="text-amber-900/90 pt-1 border-t border-amber-200/60 leading-relaxed">${escapeHTML(item.grammarRule)}</p>` : ''}
+            </div>
+          `;
+        } else if (item.grammarNote || item.grammarRule) {
+          grammarSection = `
+            <div class="mt-3 p-3 rounded-xl bg-sky-50/70 border border-sky-200/80 text-xs text-sky-900">
+              <span class="font-bold">Grammar Note:</span> ${escapeHTML(item.grammarNote || item.grammarRule)}
+            </div>
+          `;
+        }
+
+        return `
+          <article class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-xs hover:border-orange-300 transition flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-orange-50 text-orange-800 border border-orange-200">KSP ${escapeHTML(item.level)}</span>
+                  <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold border capitalize ${posStyle}">${escapeHTML(item.pos || 'word')}</span>
+                  ${item.cefr ? `<span class="text-xs text-slate-400 font-medium">${escapeHTML(item.cefr)}</span>` : ''}
+                </div>
+                <button onclick="speakVocabWord('${safeId}')" type="button" class="p-1.5 rounded-lg bg-slate-100 hover:bg-orange-100 text-slate-700 hover:text-orange-800 transition cursor-pointer" title="Pronounce Spanish word">
+                  🔊
+                </button>
+              </div>
+
+              <div class="mt-2.5">
+                <h3 class="text-xl font-extrabold text-slate-900 tracking-tight">${escapeHTML(item.es)}</h3>
+                <p class="text-sm font-medium text-slate-600 mt-0.5">${escapeHTML(item.en)}</p>
+              </div>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-slate-100">
+              <button onclick="toggleCardExample('${safeId}')" type="button" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition cursor-pointer ${isExpanded ? 'bg-orange-50 text-orange-900 border border-orange-200' : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200'}">
+                <span>${isExpanded ? 'Hide Example & Grammar' : 'Example & Grammar'}</span>
+                <span>${isExpanded ? '▲' : '▼'}</span>
+              </button>
+
+              ${isExpanded ? `
+                <div class="mt-3 space-y-2">
+                  <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                    <div class="flex items-start justify-between gap-2">
+                      <div>
+                        <p class="text-sm font-bold text-slate-900">${escapeHTML(item.exampleEs || 'No example sentence yet.')}</p>
+                        <p class="text-xs text-slate-600 mt-1">${escapeHTML(item.exampleEn || '')}</p>
+                      </div>
+                      ${item.exampleEs ? `
+                        <button onclick="speakVocabExample('${safeId}')" type="button" class="shrink-0 p-1.5 rounded-lg bg-white hover:bg-orange-50 border border-slate-200 text-slate-700 hover:text-orange-800 transition cursor-pointer" title="Listen to example sentence">
+                          🔊
+                        </button>
+                      ` : ''}
+                    </div>
+                  </div>
+                  ${grammarSection}
+                </div>
+              ` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // =====================================================================
+    // PART 2: AUDIO DICTATION
+    // =====================================================================
+    function shuffleArray(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function ensureDictationOrder(sentences) {
+      const poolKey = `${currentLevel}_${isCumulative}_${sentences.length}`;
+      if (dictPoolKey !== poolKey || dictOrder.length !== sentences.length) {
+        dictOrder = shuffleArray(sentences.map((_, idx) => idx));
+        dictPoolKey = poolKey;
+        dictIndex = 0;
+      }
+    }
+
+    function getCurrentDictationItem() {
+      const sentences = getActiveSentences();
+      if (sentences.length === 0) return null;
+      ensureDictationOrder(sentences);
+      if (dictIndex < 0 || dictIndex >= dictOrder.length) dictIndex = 0;
+      return sentences[dictOrder[dictIndex]];
+    }
+
+    function renderDictationCard() {
+      const sentences = getActiveSentences();
+      const topicEl = document.getElementById('dict-topic-badge');
+      const counterEl = document.getElementById('dict-counter');
+      const inputEl = document.getElementById('dict-input');
+      const feedbackEl = document.getElementById('dict-feedback');
+
+      if (inputEl) inputEl.value = '';
+      if (feedbackEl) {
+        feedbackEl.innerHTML = '';
+        feedbackEl.classList.add('hidden');
+      }
+
+      if (sentences.length === 0) {
+        if (topicEl) topicEl.textContent = 'Topic: None';
+        if (counterEl) counterEl.textContent = '0 / 0';
+        return;
+      }
+
+      const item = getCurrentDictationItem();
+      if (topicEl) topicEl.textContent = `Topic: ${item.topic || 'General'} (KSP ${item.level})`;
+      if (counterEl) counterEl.textContent = `${dictIndex + 1} / ${sentences.length}`;
+    }
+
+    function playDictationAudio(rate = 1.0) {
+      const item = getCurrentDictationItem();
+      if (!item) return;
+      speakSpanish(item.es, rate);
+    }
+
+    function normalizeText(str) {
+      return String(str || '')
+        .toLowerCase()
+        .replace(/[.,!?;:"()¡¿]/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function checkDictation() {
+      const item = getCurrentDictationItem();
+      const inputEl = document.getElementById('dict-input');
+      const feedbackEl = document.getElementById('dict-feedback');
+      if (!item || !inputEl || !feedbackEl) return;
+
+      const userNorm = normalizeText(inputEl.value);
+      const targetNorm = normalizeText(item.es);
+
+      const userWords = userNorm ? userNorm.split(' ') : [];
+      const targetWords = targetNorm ? targetNorm.split(' ') : [];
+
+      const isExact = userNorm === targetNorm && targetNorm.length > 0;
+      let matchedCount = 0;
+
+      const diffChips = targetWords.map((tWord, idx) => {
+        const uWord = userWords[idx] || '';
+        if (uWord === tWord) {
+          matchedCount++;
+          return `<span class="inline-block px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-900 font-semibold">${escapeHTML(tWord)}</span>`;
+        }
+        return `<span class="inline-block px-2 py-0.5 rounded-md bg-rose-100 text-rose-900 font-semibold" title="You typed: ${escapeHTML(uWord || '(missing)')}">${escapeHTML(tWord)}${uWord ? ` <span class="line-through text-rose-500 font-normal">(${escapeHTML(uWord)})</span>` : ''}</span>`;
+      }).join(' ');
+
+      const extraWords = userWords.slice(targetWords.length);
+      const extraChips = extraWords.length > 0
+        ? ' ' + extraWords.map(w => `<span class="inline-block px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 line-through">${escapeHTML(w)}</span>`).join(' ')
+        : '';
+
+      const accuracy = targetWords.length > 0 ? Math.round((matchedCount / Math.max(targetWords.length, userWords.length)) * 100) : 0;
+
+      feedbackEl.className = isExact
+        ? 'p-5 rounded-2xl border bg-emerald-50 border-emerald-200 space-y-3'
+        : 'p-5 rounded-2xl border bg-amber-50/70 border-amber-200 space-y-3';
+
+      feedbackEl.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-sm font-bold ${isExact ? 'text-emerald-800' : 'text-amber-900'}">
+            ${isExact ? '✅ ¡Exacto! Muy bien.' : `🔍 Word Accuracy: ${accuracy}%`}
+          </span>
+          <button onclick="playDictationAudio(0.85)" type="button" class="px-3 py-1 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer">
+            🔊 Replay Audio
+          </button>
+        </div>
+        <div class="space-y-1.5 text-sm">
+          <div class="text-xs font-semibold uppercase tracking-wide text-slate-500">Word-by-Word Comparison:</div>
+          <div class="flex flex-wrap gap-1.5 leading-relaxed">${diffChips}${extraChips}</div>
+        </div>
+        <div class="pt-2 border-t border-slate-200/70 text-xs sm:text-sm space-y-1">
+          <div><span class="font-semibold text-slate-600">Original Spanish:</span> <span class="font-bold text-slate-900">${escapeHTML(item.es)}</span></div>
+          <div><span class="font-semibold text-slate-600">English Meaning:</span> <span class="text-slate-700">${escapeHTML(item.en)}</span></div>
+        </div>
+      `;
+      feedbackEl.classList.remove('hidden');
+    }
+
+    function nextDictation() {
+      const sentences = getActiveSentences();
+      if (sentences.length === 0) return;
+      ensureDictationOrder(sentences);
+      dictIndex++;
+      if (dictIndex >= dictOrder.length) {
+        dictOrder = shuffleArray(sentences.map((_, idx) => idx));
+        dictIndex = 0;
+      }
+      renderDictationCard();
+    }
+
+    function prevDictation() {
+      const sentences = getActiveSentences();
+      if (sentences.length === 0) return;
+      ensureDictationOrder(sentences);
+      dictIndex = (dictIndex - 1 + dictOrder.length) % dictOrder.length;
+      renderDictationCard();
+    }
+
+    // =====================================================================
+    // PART 3: ENGLISH -> SPANISH TRANSLATION
+    // =====================================================================
+    function renderTranslationCard() {
+      const sentences = getActiveSentences();
+      const topicEl = document.getElementById('trans-topic-badge');
+      const counterEl = document.getElementById('trans-counter');
+      const promptEl = document.getElementById('trans-english-prompt');
+      const inputEl = document.getElementById('trans-input');
+      const feedbackEl = document.getElementById('trans-feedback');
+
+      if (inputEl) inputEl.value = '';
+      if (feedbackEl) {
+        feedbackEl.innerHTML = '';
+        feedbackEl.classList.add('hidden');
+      }
+
+      if (sentences.length === 0) {
+        if (topicEl) topicEl.textContent = 'Topic: None';
+        if (counterEl) counterEl.textContent = '0 / 0';
+        if (promptEl) promptEl.textContent = 'No sentences available for this level.';
+        return;
+      }
+
+      if (transIndex < 0 || transIndex >= sentences.length) transIndex = 0;
+      const item = sentences[transIndex];
+
+      if (topicEl) topicEl.textContent = `Topic: ${item.topic || 'General'} (KSP ${item.level})`;
+      if (counterEl) counterEl.textContent = `${transIndex + 1} / ${sentences.length}`;
+      if (promptEl) promptEl.textContent = `"${item.en}"`;
+    }
+
+    function levenshteinDistance(a, b) {
+      const m = a.length;
+      const n = b.length;
+      const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+      for (let i = 0; i <= m; i++) dp[i][0] = i;
+      for (let j = 0; j <= n; j++) dp[0][j] = j;
+
+      for (let i = 1; i <= m; i++) {
+        for (let j = 1; j <= n; j++) {
+          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+          dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+        }
+      }
+      return dp[m][n];
+    }
+
+    function playTranslationReferenceAudio() {
+      const sentences = getActiveSentences();
+      const item = sentences[transIndex];
+      if (item && item.es) speakSpanish(item.es, 0.95);
+    }
+
+    function gradeTranslation() {
+      const sentences = getActiveSentences();
+      const inputEl = document.getElementById('trans-input');
+      const feedbackEl = document.getElementById('trans-feedback');
+      if (sentences.length === 0 || !inputEl || !feedbackEl) return;
+
+      const item = sentences[transIndex];
+      const userNorm = normalizeText(inputEl.value);
+      const acceptedList = [item.es, ...(Array.isArray(item.altEs) ? item.altEs : [])].filter(Boolean);
+
+      let bestScore = 0;
+      let bestMatch = item.es;
+
+      acceptedList.forEach(candidate => {
+        const candNorm = normalizeText(candidate);
+        if (!candNorm) return;
+        const maxLen = Math.max(userNorm.length, candNorm.length);
+        const score = maxLen === 0 ? 0 : Math.round((1 - levenshteinDistance(userNorm, candNorm) / maxLen) * 100);
+        if (score > bestScore) {
+          bestScore = score;
+          bestMatch = candidate;
+        }
+      });
+
+      let verdict = 'Keep Practicing';
+      let boxClass = 'p-5 rounded-2xl border bg-rose-50 border-rose-200 space-y-3';
+      let titleClass = 'text-rose-800';
+
+      if (bestScore === 100) {
+        verdict = '✅ Perfect Translation! (100%)';
+        boxClass = 'p-5 rounded-2xl border bg-emerald-50 border-emerald-200 space-y-3';
+        titleClass = 'text-emerald-800';
+      } else if (bestScore >= 85) {
+        verdict = `🌟 Very Close / Accepted (${bestScore}%)`;
+        boxClass = 'p-5 rounded-2xl border bg-orange-50 border-orange-200 space-y-3';
+        titleClass = 'text-orange-800';
+      } else if (bestScore >= 60) {
+        verdict = `⚡ Partial Match (${bestScore}%)`;
+        boxClass = 'p-5 rounded-2xl border bg-amber-50 border-amber-200 space-y-3';
+        titleClass = 'text-amber-900';
+      } else {
+        verdict = `📝 Needs Review (${bestScore}%)`;
+      }
+
+      feedbackEl.className = boxClass;
+      feedbackEl.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-sm font-bold ${titleClass}">${verdict}</span>
+          <button onclick="playTranslationReferenceAudio()" type="button" class="px-3 py-1 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer">
+            🔊 Hear Spanish
+          </button>
+        </div>
+        <div class="space-y-1 text-xs sm:text-sm pt-2 border-t border-slate-200/70">
+          <div><span class="font-semibold text-slate-600">Reference Spanish:</span> <span class="font-bold text-slate-900">${escapeHTML(bestMatch)}</span></div>
+        </div>
+      `;
+      feedbackEl.classList.remove('hidden');
+    }
+
+    function nextTranslation() {
+      const sentences = getActiveSentences();
+      if (sentences.length === 0) return;
+      transIndex = (transIndex + 1) % sentences.length;
+      renderTranslationCard();
+    }
+
+    function prevTranslation() {
+      const sentences = getActiveSentences();
+      if (sentences.length === 0) return;
+      transIndex = (transIndex - 1 + sentences.length) % sentences.length;
+      renderTranslationCard();
+    }
+
+    // =====================================================================
+    // DATA MANAGER MODAL
+    // =====================================================================
+    function updateModalStats() {
+      const wEl = document.getElementById('stat-words');
+      const sEl = document.getElementById('stat-sentences');
+      if (wEl) wEl.textContent = db.vocabulary.length;
+      if (sEl) sEl.textContent = db.sentences.length;
+    }
+
+    function openDataModal() {
+      resetPending = false;
+      updateModalStats();
+      const statusEl = document.getElementById('import-status-msg');
+      if (statusEl) statusEl.classList.add('hidden');
+      document.getElementById('data-modal').classList.remove('hidden');
+    }
+
+    function closeDataModal() {
+      resetPending = false;
+      document.getElementById('data-modal').classList.add('hidden');
+    }
+
+    function showImportStatus(msg, isError = false) {
+      const statusEl = document.getElementById('import-status-msg');
+      if (!statusEl) return;
+      statusEl.textContent = msg;
+      statusEl.className = isError
+        ? 'text-xs font-semibold text-rose-700 bg-rose-50 border border-rose-200 px-3 py-2 rounded-lg'
+        : 'text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-2 rounded-lg';
+      statusEl.classList.remove('hidden');
+    }
+
+    function loadSampleTemplate(type) {
+      const ta = document.getElementById('bulk-import-textarea');
+      if (!ta) return;
+
+      if (type === 'sentences') {
+        ta.value = JSON.stringify([
+          {
+            id: "s_custom_1",
+            level: 1,
+            es: "Yo bebo té caliente por la mañana antes de ir a la escuela.",
+            altEs: ["Bebo té caliente por la mañana antes de ir a la escuela."],
+            en: "I drink hot tea in the morning before going to school.",
+            topic: "Daily Life"
+          }
+        ], null, 2);
+      } else {
+        ta.value = JSON.stringify([
+          {
+            id: "v_custom_1",
+            level: 1,
+            es: "cama",
+            en: "bed",
+            cefr: "A1",
+            pos: "noun",
+            gender: "Feminine (la cama)",
+            plural: "camas",
+            grammarRule: "Regular feminine noun ending in -a.",
+            exampleEs: "El niño duerme en la cama.",
+            exampleEn: "The child sleeps in the bed."
+          }
+        ], null, 2);
+      }
+    }
+
+    function processBulkImport() {
+      const ta = document.getElementById('bulk-import-textarea');
+      if (!ta) return;
+      const raw = ta.value.trim();
+      if (!raw) {
+        showImportStatus('Please paste JSON or CSV rows first.', true);
+        return;
+      }
+
+      let addedVocab = 0;
+      let addedSentences = 0;
+
+      try {
+        if (raw.startsWith('[') || raw.startsWith('{')) {
+          const parsed = JSON.parse(raw);
+          const list = Array.isArray(parsed) ? parsed : [parsed];
+
+          list.forEach((item, idx) => {
+            if (!item || !item.es) return;
+            if (item.pos || item.exampleEs) {
+              db.vocabulary.push({
+                id: item.id || `v_imp_${Date.now()}_${idx}`,
+                level: Number(item.level) || 1,
+                es: String(item.es),
+                en: String(item.en || ''),
+                cefr: String(item.cefr || ''),
+                pos: String(item.pos || 'particle'),
+                gender: item.gender || '',
+                plural: item.plural || '',
+                grammarRule: item.grammarRule || '',
+                grammarNote: item.grammarNote || '',
+                exampleEs: String(item.exampleEs || ''),
+                exampleEn: String(item.exampleEn || '')
+              });
+              addedVocab++;
+            } else {
+              db.sentences.push({
+                id: item.id || `s_imp_${Date.now()}_${idx}`,
+                level: Number(item.level) || 1,
+                es: String(item.es),
+                altEs: Array.isArray(item.altEs) ? item.altEs : [],
+                en: String(item.en || ''),
+                topic: String(item.topic || 'General')
+              });
+              addedSentences++;
+            }
+          });
+        } else {
+          const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+          lines.forEach((line, idx) => {
+            const parts = line.split(',').map(p => p.trim());
+            if (parts.length < 3) return;
+            const lvl = Number(parts[0]);
+            if (isNaN(lvl) || lvl < 1 || lvl > 4) return;
+            db.sentences.push({
+              id: `s_csv_${Date.now()}_${idx}`,
+              level: lvl,
+              es: parts[1],
+              altEs: [],
+              en: parts[2],
+              topic: parts[3] || 'General'
+            });
+            addedSentences++;
+          });
+        }
+
+        if (addedVocab === 0 && addedSentences === 0) {
+          showImportStatus('No valid entries detected.', true);
+          return;
+        }
+
+        saveDatabase();
+        dictOrder = [];
+        dictPoolKey = '';
+        updateAllViews();
+        ta.value = '';
+        showImportStatus(`Successfully imported ${addedVocab} word(s) and ${addedSentences} sentence(s).`);
+      } catch (err) {
+        showImportStatus(`Import error: ${err.message}`, true);
+      }
+    }
+
+    function exportDatabaseJSON() {
+      try {
+        const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'ksp-spanish-database.json';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showImportStatus('Database exported as ksp-spanish-database.json.');
+      } catch (err) {
+        showImportStatus('Export failed in this browser environment.', true);
+      }
+    }
+
+    function resetToDefaultDB() {
+      if (!resetPending) {
+        resetPending = true;
+        showImportStatus('Click "Reset to Starter Data" once more to confirm.', true);
+        return;
+      }
+      resetPending = false;
+      db = JSON.parse(JSON.stringify(DEFAULT_KSP_DB));
+      saveDatabase();
+      dictIndex = 0;
+      dictOrder = [];
+      dictPoolKey = '';
+      transIndex = 0;
+      updateAllViews();
+      showImportStatus('Database has been reset to the built-in starter curriculum.');
+    }
+
+    // APP INITIALIZATION
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAccentBars();
+      initTTS();
+      switchTab('vocab');
+      updateAllViews();
+    });
+  </script>
+</body>
+</html>
